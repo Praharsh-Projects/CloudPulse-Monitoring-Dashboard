@@ -1,0 +1,22 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: CloudPulse FastAPI on AWS Lambda
+
+Resources:
+  CloudPulseApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: backend.main.handler
+      Runtime: python3.11
+      CodeUri: ../
+      Timeout: 15
+      MemorySize: 512
+      Events:
+        ApiProxy:
+          Type: Api
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
+      Environment:
+        Variables:
+          DATABASE_URL: sqlite:////tmp/cloudpulse.db

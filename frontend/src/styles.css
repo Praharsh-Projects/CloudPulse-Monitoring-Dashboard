@@ -1,0 +1,58 @@
+:root {
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  color: #111827;
+  background: linear-gradient(180deg, #f0f9ff, #f8fafc);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1rem;
+  margin-top: 1rem;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.service-form {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: 2fr 3fr 1fr 1fr 1fr;
+}
+
+.service-form input,
+.service-form button {
+  padding: 0.6rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+}
+
+.service-form button {
+  background: #155e75;
+  color: white;
+  cursor: pointer;
+}
+
+.alerts {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+@media (max-width: 860px) {
+  .service-form {
+    grid-template-columns: 1fr;
+  }
+}
